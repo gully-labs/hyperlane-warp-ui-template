@@ -6,7 +6,7 @@
 // Gully Chain products (Sign in with Gully ID and the app entry are features); "Gully Chain" is two words; the header action
 // "Start building" goes to the developer portal quickstart (gc-chrome.json); social links live in the footer (no top X bar).
 // Community items = sites/_shared/community.json (the official channel list), same order.
-export const VERSION = '1.0.3';
+export const VERSION = '1.0.4';
 
 export const URLS = {
   home: 'https://gullychain.xyz/',
@@ -36,7 +36,8 @@ export const MENUS = {
     { label: 'Developer portal', href: URLS.dev, icon: 'code', desc: 'Quickstart, starter kit, grants' },
     { label: 'Gully Chain Portal', href: URLS.app, icon: 'grid', desc: 'Your account, wallet, apps and rewards' },
     { label: 'Quickstart', href: 'https://docs.gullychain.xyz/quickstart/', icon: 'bolt', desc: 'First contract in five steps' },
-    { label: 'Gully Core', href: 'https://gullychain.xyz/gully-core/', icon: 'layers', desc: 'Launchpad, DEX, stock markets, vaults' },
+    { label: 'Gully Core', href: 'https://gullychain.xyz/gully-core/', icon: 'layers', desc: 'Core contracts, launchpad, builder kit' },
+    { label: 'PeddleSwap', href: 'https://testnet.peddleswap.xyz/', icon: 'swap', desc: 'The official DEX: swap, pools, locks' },
     { label: 'Faucet', href: URLS.faucet, icon: 'drop', desc: 'Free testnet ETH' },
     { label: 'Offers', href: 'https://offers.kre8.fun/', icon: 'gift', desc: 'Reward users, paid per completion' },
     { label: 'Gully Multisig', href: 'https://gullymultisig.xyz/', icon: 'lock', desc: 'Multisig smart accounts' },
@@ -86,6 +87,7 @@ export const FOOTER = {
       { label: 'Bridge', href: URLS.bridge, icon: 'bridge' },
       { label: 'Explorer', href: URLS.explorer, icon: 'blocks' },
       { label: 'Gully Core app', href: 'https://gullychain.xyz/core/', icon: 'swap' },
+      { label: 'PeddleSwap', href: 'https://testnet.peddleswap.xyz/', icon: 'swap' },
       { label: 'Gully ID', href: 'https://gullyid.xyz/', icon: 'user' },
       { label: 'Live stats', href: 'https://gullychain.xyz/stats/', icon: 'chart' },
       { label: 'Testnet', href: 'https://gullychain.xyz/testnet/', icon: 'cpu' },
