@@ -57,7 +57,8 @@ const TESTNET_CHAINS: Record<ChainKey, ChainInfo> = {
     short: 'Arb Sepolia',
     nativeSymbol: 'ETH',
     nativeDecimals: 18,
-    rpcs: [env.VITE_ARB_RPC || 'https://sepolia-rollup.arbitrum.io/rpc'],
+    // publicnode first: the official endpoint answers rate-limit errors without CORS headers, which browsers log as CORS blocks
+    rpcs: list(env.VITE_ARB_RPC, 'https://arbitrum-sepolia-rpc.publicnode.com,https://sepolia-rollup.arbitrum.io/rpc'),
     walletRpcs: ['https://sepolia-rollup.arbitrum.io/rpc'],
     explorer: 'https://sepolia.arbiscan.io',
     mailbox: '0x598facE78a4302f11E3de0bee1894Da0b2Cb71F8',
