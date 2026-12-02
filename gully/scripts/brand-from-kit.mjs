@@ -25,7 +25,9 @@ for (const f of ['gully-core-powered-by-dark.svg', 'gully-core-powered-by-dark.p
   'gully-core-mark-dark.svg', 'gully-core-mark-dark.png', 'gully-core-mark-dark-2x.png', 'gully-core-mark-dark-3x.png']) {
   cp(join(kit, 'badges/gully-core', f), `brand/badges/${f}`);
 }
-cp(join(labs, 'badges/powered-by-dark.svg'), 'brand/badges/gully-labs-powered-by-dark.svg');
+// Powered by Gully Labs in the footer: the kit's two badges at the gc-nav kit's default paths (tests/labs-badge.test.ts)
+cp(join(labs, 'badges/powered-by-dark.svg'), 'brand/gully-labs-badge/powered-by-dark.svg');
+cp(join(labs, 'badges/powered-by-light.svg'), 'brand/gully-labs-badge/powered-by-light.svg');
 
 writeFileSync(join(pub, 'site.webmanifest'), JSON.stringify({
   name: 'Gully Bridge', short_name: 'Gully Bridge',

@@ -13,6 +13,7 @@ const ALLOW: Record<string, string> = {
   'gully/src/config/rpc.test.ts': 'asserts the testnet never lists the old name',
   'gully/src/config/rpc.ts': 'GULLY_MAINNET_PUBLIC_RPCS (48559)',
   'gully/src/gc-switcher/gc-switcher.js': 'vendored byte-identical from gully-ops sites/_shared (comment only)',
+  'gully/src/vendor/gc-nav/gc-nav-data.js': 'vendored byte-identical gc-nav kit (gully-ops sites/_shared/gc-nav): the links of the MAINNET nav, used only with network=mainnet',
   'gully/vite.config.ts': 'mainnet site URL when VITE_NETWORK=mainnet',
   'gully/src/config/testnetHosts.test.ts': 'this guard',
 };

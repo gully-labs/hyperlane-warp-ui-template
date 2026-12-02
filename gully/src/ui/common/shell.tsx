@@ -9,12 +9,18 @@ import { ChainMark, TestnetTag, WalletButton } from './parts';
 import { addGullyChainUsdc, USDCE } from './addUsdc';
 import { toast } from './toasts';
 import { createGcNav } from '../../vendor/gc-nav/gc-nav-react.js';
+// side effect: follows the kit's gcn:theme event so <meta name="theme-color"> and charts keep up with the theme button
+import './theme';
 
 // The one Gully Chain header and footer (gully-ops sites/_shared/gc-nav, vendored byte-identical in src/vendor/gc-nav;
 // owner 2026-11-28: the same links in the same order on every Gully Chain surface). The bridge marks Bridge active and fills
 // the action slot with Sign in with Gully ID and the wallet button; the theme button is the kit's (key gullychain-theme).
 const { GcHeader, GcFooter } = createGcNav(React);
 export const NAV_LOGO = '/brand/logo/gc-icon.svg';
+// Powered by Gully Labs = the Gully Labs kit badges, byte-identical (the dark file and its light twin from kit badges/;
+// tests/labs-badge.test.ts pins both files to the kit's LABS_BADGE_SHA256). Never the retired flask badge (owner 2026-12-02).
+export const LABS_BADGE = '/brand/gully-labs-badge/powered-by-dark.svg';
+export const LABS_BADGE_LIGHT = '/brand/gully-labs-badge/powered-by-light.svg';
 
 export function Header() {
   return (
@@ -31,8 +37,8 @@ export function Footer() {
       logo={NAV_LOGO}
       coreBadge="/brand/badges/gully-core-powered-by-dark.svg"
       coreBadgeLight="/brand/badges/gully-core-powered-by-light-2x.png"
-      labsBadge="/brand/gully-labs-badge/powered-by-gully-labs-dark-2x.png"
-      labsBadgeLight="/brand/gully-labs-badge/powered-by-gully-labs-light-2x.png"
+      labsBadge={LABS_BADGE}
+      labsBadgeLight={LABS_BADGE_LIGHT}
     />
   );
 }
