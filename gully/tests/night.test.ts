@@ -70,7 +70,7 @@ describe('brand kit files on the black pages', () => {
   it('no light-ground logo or badge is referenced', () => {
     // the shared footer carries the kit's light Gully Labs badge for the Light theme (gc-nav shows one per theme)
     for (const f of ['src/ui/common/parts.tsx', 'src/ui/common/shell.tsx', 'index.html']) {
-      const s = readFileSync(join(app, f), 'utf8').replace(/(labs|core)BadgeLight="[^"]+"/g, '');
+      const s = readFileSync(join(app, f), 'utf8').replace(/(labs|core)BadgeLight="[^"]+"/g, '').replace(/LABS_BADGE_LIGHT = '[^']+'/, '');
       expect(s, f).not.toMatch(/for-light-bg|-light\.(svg|png)|-light-[23]x/);
     }
   });
