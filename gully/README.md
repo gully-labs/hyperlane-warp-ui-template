@@ -124,7 +124,7 @@ the default ETH route, stats and the activity feed are unchanged; no file or a f
 
 ```sh
 npm install
-npm run brand            # copy GullyChain kit v4 (icon, dark badge), GN 2.0 favicons + OG card from gully-ops, + Gully Labs dark badge (byte for byte)
+npm run brand            # copy GullyChain kit v4 (icon, dark badge), GN 2.0 favicons + OG card from gully-ops, + the two Gully Labs kit badges, dark and light (byte for byte)
 npm run night            # re-vendor Gully Chain Night from a gully-ops checkout: npm run night -- ../../gully-ops <commit>
 npm run routes -- ../../gully-ops/l3/hyperlane/registry   # + ../multichain/routes.yaml (testnet; --network mainnet)
 npm run dev              # VITE_DIRECTION=a|b|c; GullyChain RPC is proxied to the SSH tunnel (127.0.0.1:18545)

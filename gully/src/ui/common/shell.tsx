@@ -15,6 +15,10 @@ import { createGcNav } from '../../vendor/gc-nav/gc-nav-react.js';
 // the action slot with Sign in with Gully ID and the wallet button; the theme button is the kit's (key gullychain-theme).
 const { GcHeader, GcFooter } = createGcNav(React);
 export const NAV_LOGO = '/brand/logo/gc-icon.svg';
+// Powered by Gully Labs = the Gully Labs kit badges, byte-identical (kit badges/powered-by-dark.svg and powered-by-light.svg;
+// tests/labs-badge.test.ts pins both files to the kit's LABS_BADGE_SHA256). Never the retired flask badge (owner 2026-12-02).
+export const LABS_BADGE = '/brand/gully-labs-badge/powered-by-dark.svg';
+export const LABS_BADGE_LIGHT = '/brand/gully-labs-badge/powered-by-light.svg';
 
 export function Header() {
   return (
@@ -31,8 +35,8 @@ export function Footer() {
       logo={NAV_LOGO}
       coreBadge="/brand/badges/gully-core-powered-by-dark.svg"
       coreBadgeLight="/brand/badges/gully-core-powered-by-light-2x.png"
-      labsBadge="/brand/gully-labs-badge/powered-by-gully-labs-dark-2x.png"
-      labsBadgeLight="/brand/gully-labs-badge/powered-by-gully-labs-light-2x.png"
+      labsBadge={LABS_BADGE}
+      labsBadgeLight={LABS_BADGE_LIGHT}
     />
   );
 }
