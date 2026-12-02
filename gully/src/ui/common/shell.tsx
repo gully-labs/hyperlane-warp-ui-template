@@ -9,6 +9,8 @@ import { ChainMark, TestnetTag, WalletButton } from './parts';
 import { addGullyChainUsdc, USDCE } from './addUsdc';
 import { toast } from './toasts';
 import { createGcNav } from '../../vendor/gc-nav/gc-nav-react.js';
+// side effect: follows the kit's gcn:theme event so <meta name="theme-color"> and charts keep up with the theme button
+import './theme';
 
 // The one Gully Chain header and footer (gully-ops sites/_shared/gc-nav, vendored byte-identical in src/vendor/gc-nav;
 // owner 2026-11-28: the same links in the same order on every Gully Chain surface). The bridge marks Bridge active and fills
