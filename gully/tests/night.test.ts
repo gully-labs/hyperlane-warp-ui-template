@@ -25,6 +25,7 @@ const KIT: Record<string, string> = {
   'public/android-chrome-192.png': '124e2bda6af687339242b20a0153587400c184033fb242528626bacb3451f1e1',
   'public/android-chrome-512.png': '129e80e570c1a00ab6f49bfbeea63ad7d14dff0d6941bb32f1e6d02f7f49de56',
   'public/og-image.png': '507fef5e1112d90010e342b3067516c790b1ca222bce194d40c4045345543d8a',
+  'public/og/og-bridge-dark.png': 'e83b7801879c4f7cae0ada03b07089e4a07ee7b784f99999f1493e0b44e4f0c9', // social kit link preview (design/social-kit-2026-12-02)
   'public/brand/gully-labs-badge/powered-by-dark.svg': '25b50f55dea2a2fc1573af73b12daf84c490af07c2f7c4e7bf51d9abe21dd862',
   'public/brand/gully-labs-badge/powered-by-light.svg': '64d7854d8dd030cca39397c7d4e04f0d938465df7d6e57905c42e4f329aa0202',
   // "Powered by Gully Core" (kit v4 badges/gully-core, README.md SHA-256 list 2026-10-30), dark ground only
@@ -91,7 +92,7 @@ describe('brand kit files on the black pages', () => {
   it('Inter preload, absolute OG card, dark theme-color and the dark product switcher', () => {
     const html = readFileSync(join(app, 'index.html'), 'utf8');
     expect(html).toContain('<link rel="preload" href="/assets/fonts/inter-var.woff2"');
-    expect(html).toContain('<meta property="og:image" content="%SITE_URL%og-image.png" />');
+    expect(html).toContain('<meta property="og:image" content="%SITE_URL%og/og-bridge-dark.png" />'); // social kit card (2026-12-02)
     expect(html).toContain('<meta property="og:image:width" content="1200" />');
     expect(html).toContain('<meta property="og:image:height" content="630" />');
     expect(readFileSync(join(app, 'scripts/build-staging.mjs'), 'utf8')).toContain("VITE_SITE_URL: 'https://testnet-bridge.gullychain.xyz/'");
