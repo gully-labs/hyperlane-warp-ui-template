@@ -191,3 +191,27 @@ export async function fetchMirrorRoutes(url = MIRRORS_URL, timeoutMs = 2500, fet
     clearTimeout(t);
   }
 }
+
+/**
+ * Test and QA coins (the indexer's /hidden list, the one exclusion source every Gully surface reads) never appear in
+ * the asset picker. A deep link to one (`?token=`) still opens it, so nobody holding a mirror is stranded. Pure.
+ */
+export function pickerRoutes(routes: FastRoute[], hidden: ReadonlySet<string>, selectedId?: string): FastRoute[] {
+  return routes.filter((r) => r.id === selectedId || !(r.warp && hidden.has(r.warp.originToken.toLowerCase())));
+}
+
+/** GET <indexer>/hidden tokens, lowercased; any failure = an empty set (the picker then shows every mirror). */
+export async function fetchHiddenTokens(indexerUrl: string, timeoutMs = 4000, fetchImpl: typeof fetch = fetch): Promise<Set<string>> {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), timeoutMs);
+  try {
+    const r = await fetchImpl(`${indexerUrl}/hidden`, { signal: ctl.signal });
+    if (!r.ok) return new Set();
+    const d = (await r.json()) as { tokens?: unknown };
+    return new Set((Array.isArray(d.tokens) ? d.tokens : []).filter((x): x is string => typeof x === 'string').map((x) => x.toLowerCase()));
+  } catch {
+    return new Set();
+  } finally {
+    clearTimeout(t);
+  }
+}

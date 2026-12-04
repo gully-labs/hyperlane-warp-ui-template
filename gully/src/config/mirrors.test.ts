@@ -1,7 +1,8 @@
 import { getAddress } from 'viem';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { checkRecipient, fetchMirrorRoutes, isMirrorRouteId, mirrorRouteId, mirrorRoutes, parseMirrorLink, pickMirrorRoute } from './mirrors';
+import { checkRecipient, fetchHiddenTokens, fetchMirrorRoutes, isMirrorRouteId, mirrorRouteId, mirrorRoutes, parseMirrorLink, pickerRoutes, pickMirrorRoute } from './mirrors';
+import type { FastRoute } from './routes';
 import { DEFAULT_FAST_ROUTE_ID, FAST_ROUTES, fastRoute, MIRROR_ROUTES, routeFor, setMirrorRoutes } from './routes';
 
 const TOKEN = '0x9665e20624f3a896067d75e51645e7e73fc35c48'; // gTFROG test coin
@@ -145,5 +146,22 @@ describe('warp transfer recipient', () => {
     expect(() => checkRecipient(undefined)).toThrow(/valid recipient/);
     expect(() => checkRecipient('0x1234')).toThrow(/valid recipient/);
     expect(checkRecipient('0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed')).toBe('0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed');
+  });
+});
+
+describe('asset picker leaves out test coins (indexer /hidden)', () => {
+  const r = (token: string): FastRoute => ({ id: mirrorRouteId(token, 'arbitrumsepolia'), warp: { originToken: token } } as unknown as FastRoute);
+  const a = '0x00000000000000000000000000000000000000Aa', q = '0x00000000000000000000000000000000000000bB';
+  it('hides a hidden coin, keeps the rest', () => {
+    expect(pickerRoutes([r(a), r(q)], new Set([q.toLowerCase()])).map((x) => x.id)).toEqual([r(a).id]);
+  });
+  it('a deep-linked hidden coin stays selectable', () => {
+    expect(pickerRoutes([r(a), r(q)], new Set([q.toLowerCase()]), r(q).id).length).toBe(2);
+  });
+  it('/hidden unreadable = nothing hidden', async () => {
+    const f = (async () => new Response('no', { status: 500 })) as unknown as typeof fetch;
+    expect((await fetchHiddenTokens('http://idx', 1000, f)).size).toBe(0);
+    const g = (async () => new Response(JSON.stringify({ tokens: [q] }))) as unknown as typeof fetch;
+    expect([...(await fetchHiddenTokens('http://idx', 1000, g))]).toEqual([q.toLowerCase()]);
   });
 });
