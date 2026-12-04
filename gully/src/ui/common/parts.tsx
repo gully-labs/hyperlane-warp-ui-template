@@ -4,6 +4,8 @@ import { chainById, CHAINS, CHILD, IS_TESTNET, LINKS, PARENT, txUrl, type ChainK
 import { CAPS } from '../../config/network';
 import { capLines } from '../../bridge/caps';
 import { GULLY_CORE_URL } from '../../config/routes';
+import { INDEXER_URL } from '../../config/indexer';
+import { fetchHiddenTokens, pickerRoutes } from '../../config/mirrors';
 import { ago, duration, fmtAmount, humanDuration, short } from '../../bridge/format';
 import type { ActivityItem, StepDef, TransferRecord } from '../../bridge/types';
 import { disconnect, openConnect, startDiscovery } from '../../bridge/wallet';
@@ -290,14 +292,21 @@ export function RouteOptions({ b }: { b: BridgeState }) {
  * (the ETH routes stay the default; a deep link `?token=&to=` preselects a mirror).
  */
 export function AssetPicker({ b }: { b: BridgeState }) {
+  const [hidden, setHidden] = useState<ReadonlySet<string>>(() => new Set());
+  useEffect(() => {
+    let live = true;
+    if (b.mirrorRoutes.length) void fetchHiddenTokens(INDEXER_URL).then((h) => live && setHidden(h));
+    return () => { live = false; };
+  }, [b.mirrorRoutes.length]);
+  const routes = pickerRoutes(b.mirrorRoutes, hidden, b.mirror ? b.route.id : undefined);
   // mirrors run on the classic pair only; a multi-chain token has its own picker (TokenPicker)
-  if (!b.mirrorRoutes.length || b.remote !== PARENT || b.multichain) return null;
+  if (!routes.length || b.remote !== PARENT || b.multichain) return null;
   return (
     <label className="asset-pick">
       <span>Asset</span>
       <select value={b.mirror ? b.route.id : ''} onChange={(e) => b.selectMirror(e.target.value || undefined)} aria-label="Asset to bridge">
         <option value="">ETH</option>
-        {b.mirrorRoutes.map((r) => (
+        {routes.map((r) => (
           <option key={r.id} value={r.id}>
             {r.warp!.coinSymbol} ⇄ {r.tokens[r.warp!.chain].symbol} on {CHAINS[r.warp!.chain].short}
           </option>
