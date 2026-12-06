@@ -26,13 +26,17 @@ describe('Gully Chain navigation = the shared gc-nav kit', () => {
       for (const [, at, inner] of block.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g))
         if (!/gcn-brand|gcn-badge/.test(at)) expect(inner, at).toMatch(/<svg\b/);
     }
+    // gc-nav 1.0.8 compact phone bar (owner 2026-12-06): on phones the bar keeps the mark, the wallet button and the menu;
+    // the theme is a row of the menu sheet, Sign in with Gully ID sits in the menu slot
+    expect(html).toMatch(/<header[^>]*data-gcn-compact/);
+    expect(html).toMatch(/gcn-mtheme/);
     const top = linksIn(html, 'header')!.map((l) => l.text).filter((t) => ['Build', 'Ecosystem', 'Docs', 'Bridge', 'Explorer', 'Community'].includes(t));
     expect(top).toEqual(['Build', 'Ecosystem', 'Docs', 'Bridge', 'Explorer', 'Community']);
   }, SLOW);
 
   it('the action slot holds Sign in with Gully ID and the wallet button; no top X bar, no product switcher', () => {
     const shell = readFileSync(join(app, 'src/ui/common/shell.tsx'), 'utf8');
-    expect(shell).toMatch(/<GcHeader active="bridge"[\s\S]*?<GullySignIn \/>[\s\S]*?<WalletButton compact \/>[\s\S]*?<\/GcHeader>/);
+    expect(shell).toMatch(/<GcHeader active="bridge"[^>]*compact[\s\S]*?<GullySignIn \/>[\s\S]*?<WalletButton compact \/>[\s\S]*?<\/GcHeader>/);
     const index = readFileSync(join(app, 'index.html'), 'utf8');
     expect(index).not.toMatch(/gully-x-banner/);
   });

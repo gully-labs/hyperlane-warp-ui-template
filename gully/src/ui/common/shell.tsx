@@ -24,7 +24,7 @@ export const LABS_BADGE_LIGHT = '/brand/gully-labs-badge/powered-by-light.svg';
 
 export function Header() {
   return (
-    <GcHeader active="bridge" logo={NAV_LOGO} live={IS_TESTNET} menu={<GullySignIn place="menu" />}>
+    <GcHeader active="bridge" logo={NAV_LOGO} live={IS_TESTNET} compact menu={<GullySignIn place="menu" />}>
       <GullySignIn />
       <WalletButton compact />
     </GcHeader>

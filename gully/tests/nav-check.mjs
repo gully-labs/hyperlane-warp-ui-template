@@ -1,7 +1,7 @@
 // Real-browser check of the shared Gully Chain header and footer (gc-nav) on the bridge (Playwright).
 //   BASE=https://testnet-bridge.gullychain.xyz/ node tests/nav-check.mjs <outdir> [label]
 //   DIR=<staged build> node tests/nav-check.mjs <outdir> [label]   (serves the folder itself)
-// At 390 / 768 / 1440 / 1920 in Dark and Light (?theme=) it asserts:
+// At 390 / 768 / 1024 / 1280 / 1440 / 1920 in Dark and Light (?theme=) it asserts:
 //   version   the header and the footer carry data-gcn-version = the vendored kit version
 //   bar       the header is 56 px tall (52 px at 767 px and under) and sticks to the top after a scroll
 //   scroll    no sideways scroll (scrollWidth and a real scroll attempt)
@@ -20,7 +20,7 @@ import { chromium } from 'playwright';
 const { VERSION, LABS_BADGE_SHA256, RETIRED_LABS_BADGE_SHA256 } = await import(new URL('../src/vendor/gc-nav/gc-nav.js', import.meta.url).href);
 const OUT = process.argv[2] || 'shots';
 const LABEL = process.argv[3] || 'after';
-const WIDTHS = (process.env.WIDTHS || '390,768,1440,1920').split(',').map(Number);
+const WIDTHS = (process.env.WIDTHS || '390,768,1024,1280,1440,1920').split(',').map(Number);
 const THEMES = (process.env.THEMES || 'dark,light').split(',');
 mkdirSync(OUT, { recursive: true });
 let BASE = process.env.BASE;
@@ -97,6 +97,28 @@ for (const theme of THEMES) {
     await page.locator('footer[data-gc-nav="footer"]').scrollIntoViewIfNeeded();
     await page.screenshot({ path: join(OUT, `nav-${LABEL}-${theme}-${width}-footer.png`) });
     await page.evaluate(() => window.scrollTo(0, 0));
+    // gc-nav 1.0.10: a header action keeps its label or leaves the bar (never a lone unlabelled icon); 1.0.8 compact: on
+    // phones the bar keeps the mark, ONE action of the surface (the wallet button) and the menu
+    const bar = await page.evaluate(() => {
+      const top = document.querySelector('header[data-gc-nav="header"]');
+      const vis = (e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'; };
+      const acts = [...top.querySelectorAll('.gcn-r > .gcn-btn')].filter(vis);
+      const slot = top.querySelector('.gcn-slot');
+      const slotActs = slot ? [...slot.querySelectorAll('button, a')].filter(vis) : [];
+      return {
+        compact: top.hasAttribute('data-gcn-compact'),
+        lone: acts.filter((x) => { const l = x.querySelector('.gcn-btn-l'); return !l || !vis(l); }).map((x) => x.className),
+        acts: acts.length, slotActs: slotActs.length,
+        barTheme: [...top.querySelectorAll('.gcn-r > .gcn-theme')].filter(vis).length,
+        net: [...top.querySelectorAll('.gcn-r > .gcn-net')].filter(vis).length,
+      };
+    });
+    if (!bar.compact) fail(where, 'the header is not the compact one (data-gcn-compact missing)');
+    if (bar.lone.length) fail(where, `a header action shows as a lone icon with no label: ${bar.lone.join(', ')}`);
+    if (width <= 767) {
+      if (bar.acts || bar.barTheme || bar.net) fail(where, `phone bar still shows ${bar.acts} action(s), ${bar.barTheme} theme button(s), ${bar.net} network pill(s)`);
+      if (bar.slotActs > 1) fail(where, `phone bar shows ${bar.slotActs} actions of the surface, one is the rule`);
+    }
     const btn = page.locator('header[data-gc-nav="header"] [data-gcn-menu]');
     if (await btn.isVisible()) {
       await btn.click();
@@ -107,6 +129,11 @@ for (const theme of THEMES) {
         return { open: top.classList.contains('gcn-open'), bar: top.getBoundingClientRect().top + parseFloat(getComputedStyle(top).getPropertyValue('--gcn-h')), navTop: nav.getBoundingClientRect().top, navH: nav.getBoundingClientRect().height, sw: document.documentElement.scrollWidth, iw: window.innerWidth };
       });
       if (!o.open || o.navH < 44) fail(where, 'the menu did not open');
+      if (width <= 767) {
+        const row = page.locator('header[data-gc-nav="header"] .gcn-mtheme');
+        if (!(await row.isVisible())) fail(where, 'the theme row is not in the phone menu');
+        else if (!/^Theme: (Dark|Light|System)$/.test((await row.innerText()).trim())) fail(where, `theme row reads "${(await row.innerText()).trim()}"`);
+      }
       else if (Math.abs(o.navTop - o.bar) > 1.5) fail(where, `the menu opens at ${o.navTop} px, the bar ends at ${o.bar} px`);
       if (o.sw > o.iw) fail(where, `sideways scroll with the menu open: ${o.sw} px in ${o.iw} px`);
       await page.screenshot({ path: join(OUT, `nav-${LABEL}-${theme}-${width}-menu.png`) });

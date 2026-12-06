@@ -1,7 +1,7 @@
 // Types for the vendored gc-nav kit (plain JS, byte-identical copy of gully-ops sites/_shared/gc-nav).
 declare module '*/vendor/gc-nav/gc-nav-react.js' {
   import type { ComponentType, ReactNode } from 'react';
-  type HeaderProps = { active?: string | null; logo?: string; live?: boolean; app?: boolean; theme?: boolean; menu?: ReactNode; children?: ReactNode };
+  type HeaderProps = { active?: string | null; logo?: string; live?: boolean; app?: boolean; theme?: boolean; compact?: boolean; start?: boolean; menu?: ReactNode; children?: ReactNode };
   type FooterProps = { logo?: string; labsBadge?: string; labsBadgeLight?: string; coreBadge?: string; coreBadgeLight?: string };
   export function createGcNav(react: unknown): { GcHeader: ComponentType<HeaderProps>; GcFooter: ComponentType<FooterProps> };
 }
