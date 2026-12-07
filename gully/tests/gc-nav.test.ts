@@ -36,7 +36,7 @@ describe('Gully Chain navigation = the shared gc-nav kit', () => {
 
   it('the action slot holds Sign in with Gully ID and the wallet button; no top X bar, no product switcher', () => {
     const shell = readFileSync(join(app, 'src/ui/common/shell.tsx'), 'utf8');
-    expect(shell).toMatch(/<GcHeader active="bridge"[^>]*compact[\s\S]*?<GullySignIn \/>[\s\S]*?<WalletButton compact \/>[\s\S]*?<\/GcHeader>/);
+    expect(shell).toMatch(/<GcHeader active="bridge"[^\n]*\bcompact\b[\s\S]*?<GullySignIn \/>[\s\S]*?<WalletButton compact \/>[\s\S]*?<\/GcHeader>/);
     const index = readFileSync(join(app, 'index.html'), 'utf8');
     expect(index).not.toMatch(/gully-x-banner/);
   });
