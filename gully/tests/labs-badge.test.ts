@@ -51,11 +51,11 @@ describe('Powered by Gully Labs = the Gully Labs kit badges (gc-nav 1.0.7)', () 
     expect(text.filter((f) => OLD_NAME.test(readFileSync(f, 'utf8'))).map((f) => relative(app, f))).toEqual([]);
   });
 
-  it('the rendered footer shows the kit badges at 93x32 and the header is the compact 1.0.7 bar', async () => {
+  it('the rendered footer shows the kit badges at 93x32 and the header is the compact 1.0.11 bar', async () => {
     const { Header, Footer } = await import('../src/ui/common/shell');
     const html = renderToStaticMarkup(createElement(Fragment, null, createElement(Header), createElement(Footer)));
-    expect(VERSION).toBe('1.0.7');
-    expect(html).toContain('data-gcn-version="1.0.7"');
+    expect(VERSION).toBe('1.0.11');
+    expect(html).toContain('data-gcn-version="1.0.11"');
     expect(auditNav(html)).toEqual([]);
     const labs = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]).filter((t) => /gully-labs-badge/.test(t));
     expect(labs).toHaveLength(2);
