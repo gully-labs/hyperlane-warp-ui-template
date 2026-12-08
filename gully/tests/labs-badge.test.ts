@@ -10,7 +10,7 @@ import { createElement, Fragment } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { auditNav, LABS_BADGE_SHA256, RETIRED_LABS_BADGE_SHA256, VERSION } from '../src/vendor/gc-nav/gc-nav.js';
+import { auditNav, LABS_BADGE_SHA256, RETIRED_LABS_BADGE_SHA256, VERSION, X_MARK_SHA256 } from '../src/vendor/gc-nav/gc-nav.js';
 
 const app = resolve(__dirname, '..');
 const SLOW = 120_000;
@@ -51,11 +51,11 @@ describe('Powered by Gully Labs = the Gully Labs kit badges (gc-nav 1.0.7)', () 
     expect(text.filter((f) => OLD_NAME.test(readFileSync(f, 'utf8'))).map((f) => relative(app, f))).toEqual([]);
   });
 
-  it('the rendered footer shows the kit badges at 93x32 and the header is the compact 1.0.11 bar', async () => {
+  it('the rendered footer shows the kit badges at 93x32 and the header is the compact 1.0.12 bar', async () => {
     const { Header, Footer } = await import('../src/ui/common/shell');
     const html = renderToStaticMarkup(createElement(Fragment, null, createElement(Header), createElement(Footer)));
-    expect(VERSION).toBe('1.0.11');
-    expect(html).toContain('data-gcn-version="1.0.11"');
+    expect(VERSION).toBe('1.0.12');
+    expect(html).toContain('data-gcn-version="1.0.12"');
     expect(auditNav(html)).toEqual([]);
     const labs = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]).filter((t) => /gully-labs-badge/.test(t));
     expect(labs).toHaveLength(2);
@@ -70,5 +70,18 @@ describe('Powered by Gully Labs = the Gully Labs kit badges (gc-nav 1.0.7)', () 
     const css = readFileSync(join(app, 'src/vendor/gc-nav/gc-nav.css'), 'utf8');
     expect(css).toMatch(/\.gcn-top\s*\{\s*--gcn-h:\s*56px/);
     expect(css).toMatch(/--gcn-h:\s*52px/);
+  }, SLOW);
+
+  // gc-nav 1.0.12 (owner 2026-12-08): Gully Chain's X is @Gully_Chain, drawn with X's official mark (signin-icons kit files)
+  it('X (@Gully_Chain) in the Community menu and footer, with the kit X mark files served byte-identical', async () => {
+    const { Header, Footer } = await import('../src/ui/common/shell');
+    const html = renderToStaticMarkup(createElement(Fragment, null, createElement(Header), createElement(Footer)));
+    expect(html).toContain('href="https://x.com/Gully_Chain"');
+    expect(html).not.toContain('x.com/Gully_Labs');
+    expect(html).toContain('src="/brand/social/x-white.png"');
+    expect(html).toContain('src="/brand/social/x-black.png"');
+    expect(sha(join(app, 'public/brand/social/x-white.png'))).toBe(X_MARK_SHA256.dark);
+    expect(sha(join(app, 'public/brand/social/x-black.png'))).toBe(X_MARK_SHA256.light);
+    expect(readFileSync(join(app, 'index.html'), 'utf8')).toContain('<meta name="twitter:site" content="@Gully_Chain" />');
   }, SLOW);
 });
