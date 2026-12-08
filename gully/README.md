@@ -134,7 +134,7 @@ BASE=http://127.0.0.1:5234/ CHROME=<chrome.exe> node tests/e2e.mjs   # Playwrigh
 node scripts/build-staging.mjs <out>   # production static build (direction C, production RPCs)
 ```
 
-Deploy: `sh scripts/deploy-l3.sh <stagedDir>` uploads to `/srv/status/sites/testnet-bridge.gullychain.xyz.new` on
+Deploy: `L3_HOST=<ssh target> sh scripts/deploy-l3.sh <stagedDir>` uploads to `/srv/status/sites/testnet-bridge.gullychain.xyz.new` on
 gully-l3, copies the live `assets/` into it without overwriting (`cp -rn`, so open tabs keep finding their old lazy
 chunks), swaps live -> `.old` and `.new` -> live, then checks the page and every JS chunk on both hostnames. The Caddy
 block (`deploy/Caddyfile.bridge`) lives in `gully-ops/l3/edge/Caddyfile.l3.tpl`.

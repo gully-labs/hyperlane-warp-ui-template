@@ -1,12 +1,12 @@
 #!/usr/bin/env sh
 # Deploy a staged static build (node scripts/build-staging.mjs <dir>) to gully-l3, keeping old hashed assets:
-#   sh scripts/deploy-l3.sh <stagedDir> [ssh-target]
+#   L3_HOST=<ssh target> sh scripts/deploy-l3.sh <stagedDir>     (or: sh scripts/deploy-l3.sh <stagedDir> <ssh target>)
 # 1. upload to <site>.new  2. copy the live assets/ into the new assets/ without overwriting (tabs still running the
 # previous build keep loading their lazy chunks, e.g. ccip-*.js)  3. swap: live -> <site>.old, .new -> live.
 # Roll back: ssh <target> 'cd /srv/status/sites && mv S S.bad && mv S.old S' (S = the site folder).
 set -eu
-SRC=${1:?usage: deploy-l3.sh <stagedDir> [ssh-target]}
-TARGET=${2:-deploy@57.129.137.57}
+SRC=${1:?usage: L3_HOST=<ssh target> deploy-l3.sh <stagedDir> [ssh-target]}
+TARGET=${2:-${L3_HOST:?set L3_HOST to the ssh target, or pass it as the second argument}}
 SITE=/srv/status/sites/testnet-bridge.gullychain.xyz
 [ -f "$SRC/index.html" ] || { echo "no index.html in $SRC" >&2; exit 1; }
 
