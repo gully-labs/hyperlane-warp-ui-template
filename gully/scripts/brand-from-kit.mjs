@@ -28,6 +28,8 @@ for (const f of ['gully-core-powered-by-dark.svg', 'gully-core-powered-by-dark.p
 // Powered by Gully Labs in the footer: the kit's two badges at the gc-nav kit's default paths (tests/labs-badge.test.ts)
 cp(join(labs, 'badges/powered-by-dark.svg'), 'brand/gully-labs-badge/powered-by-dark.svg');
 cp(join(labs, 'badges/powered-by-light.svg'), 'brand/gully-labs-badge/powered-by-light.svg');
+// gc-nav 1.0.12: X's official mark (signin-icons kit) for X (@Gully_Chain) in the Community menu + footer, at gc-nav's default paths
+for (const f of ['x-white.png', 'x-black.png']) cp(join(shared, 'signin-icons', f), `brand/social/${f}`);
 
 writeFileSync(join(pub, 'site.webmanifest'), JSON.stringify({
   name: 'Gully Bridge', short_name: 'Gully Bridge',

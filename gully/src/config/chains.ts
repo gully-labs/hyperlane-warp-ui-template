@@ -281,7 +281,7 @@ export const LINKS = {
   ecosystem: 'https://docs.gullychain.xyz/ecosystem/',
   telegram: 'https://t.me/GullyChain',
   discord: 'https://discord.com/invite/tY2ErsNNBp',
-  x: 'https://x.com/Gully_Labs',
+  x: 'https://x.com/Gully_Chain', // Gully Chain on X (owner 2026-12-08)
   hyperlane: 'https://hyperlane.xyz',
   /** Gully Chain's one Terms of Service and Privacy Policy cover the bridge; /terms and /privacy here redirect there. */
   terms: 'https://gullychain.xyz/terms',
