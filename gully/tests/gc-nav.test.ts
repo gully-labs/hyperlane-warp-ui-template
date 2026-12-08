@@ -24,7 +24,7 @@ describe('Gully Chain navigation = the shared gc-nav kit', () => {
     for (const part of ['header', 'footer'] as const) {
       const block = html.match(new RegExp(`<${part}[^>]*data-gc-nav="${part}"[\\s\\S]*?</${part}>`))![0];
       for (const [, at, inner] of block.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g))
-        if (!/gcn-brand|gcn-badge/.test(at)) expect(inner, at).toMatch(/<svg\b/);
+        if (!/gcn-brand|gcn-badge/.test(at)) expect(inner, at).toMatch(/<svg\b|class="gcn-ic gcn-xm"/); // 1.0.12: X's official mark is an image icon
     }
     // gc-nav 1.0.8 compact phone bar (owner 2026-12-06): on phones the bar keeps the mark, the wallet button and the menu;
     // the theme is a row of the menu sheet, Sign in with Gully ID sits in the menu slot
